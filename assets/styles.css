@@ -1,114 +1,232 @@
-﻿.stApp {
-    background-color: #FFFFFF;
-    color: #163300;
+﻿:root {
+    --lime: #9FE870;
+    --forest: #163300;
+    --ink: #0E0F0C;
+    --muted: #454745;
+    --surface: #F0F0F0;
+    --white: #FFFFFF;
 }
 
-[data-testid="stHeader"] {
-    background: transparent;
+.stApp {
+    background: var(--white);
+    color: var(--ink);
 }
 
-[data-testid="stToolbar"] {
-    display: none;
+html, body {
+    font-family: Arial, sans-serif;
 }
 
 .block-container {
     max-width: 1440px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+    padding: 2rem 3rem 3rem;
 }
 
 .brand {
-    font-size: 32px;
+    font-size: 42px;
     font-weight: 900;
-    letter-spacing: -2px;
-    color: #163300;
+    letter-spacing: -3px;
+    color: var(--forest);
+    margin-bottom: 12px;
+}
+
+h1, h2, h3 {
+    color: var(--forest) !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
 }
 
 .hero {
-    background: #9FE870;
-    padding: 55px 45px;
-    margin: 20px 0 30px;
+    background: var(--lime);
+    padding: clamp(32px, 6vw, 80px);
+    border-radius: 30px;
+    margin: 20px 0 45px;
 }
 
 .hero h1 {
     font-family: Impact, "Arial Black", sans-serif;
-    font-size: clamp(42px, 7vw, 88px);
+    font-size: clamp(48px, 8vw, 108px);
+    line-height: 0.94;
     font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -2px;
-    color: #163300;
-    margin: 0;
+    letter-spacing: -1px;
+    color: var(--forest) !important;
+    margin: 0 0 30px;
 }
 
 .hero p {
-    font-size: 19px;
+    font-size: 20px;
     line-height: 1.5;
-    max-width: 600px;
-    color: #163300;
-    margin-top: 25px;
+    max-width: 650px;
+    color: var(--forest);
 }
 
 .feature-card {
-    background: #F0F0F0;
+    background: var(--surface);
+    border: 1px solid #E8E8E8;
     border-radius: 30px;
-    padding: 28px;
-    min-height: 200px;
+    padding: 30px;
+    min-height: 220px;
     margin-bottom: 10px;
+    transition: background-color 0.25s ease;
 }
 
-.feature-card h3 {
-    font-size: 23px;
-    font-weight: 800;
-    color: #163300;
-}
-
-.feature-card p {
-    color: #454745;
-    font-size: 16px;
+.feature-card:hover {
+    background: #E5EEDC;
 }
 
 .feature-icon {
-    font-size: 35px;
-    margin-bottom: 12px;
+    font-size: 36px;
+    margin-bottom: 22px;
 }
 
-.stButton > button {
-    background: #163300;
-    color: #9FE870;
-    border: 1px solid #163300;
+.feature-card h3 {
+    font-size: 24px;
+    line-height: 1.15;
+    margin: 0 0 14px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    background: var(--forest);
+    color: var(--lime);
+    border: 1px solid var(--forest);
     border-radius: 9999px;
     font-weight: 700;
-    min-height: 48px;
-    transition: all 0.35s ease;
+    min-height: 44px;
+    padding: 10px 24px;
+    transition: background-color 0.25s ease,
+                color 0.25s ease;
 }
 
-.stButton > button:hover {
-    background: #9FE870;
-    color: #163300;
-    border-color: #163300;
+.stButton > button p,
+.stDownloadButton > button p,
+.stFormSubmitButton > button p {
+    color: inherit;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: var(--lime);
+    color: var(--forest);
+    border-color: var(--forest);
+}
+
+.stButton > button:disabled,
+.stFormSubmitButton > button:disabled {
+    opacity: 0.4;
+}
+
+button:focus-visible {
+    outline: 3px solid #008026;
+    outline-offset: 3px;
+}
+
+[data-testid="stRadio"] > div[role="radiogroup"] {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+[data-testid="stRadio"] label {
+    padding: 8px 14px;
+    border-radius: 9999px;
+    transition: background-color 0.2s ease;
+}
+
+[data-testid="stRadio"] label:has(input:checked) {
+    background: var(--lime);
+}
+
+[data-testid="stMetric"] {
+    background: var(--surface);
+    padding: 24px;
+    border-radius: 24px;
+    border: 1px solid #E5E5E5;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--forest);
+    font-weight: 800;
+}
+
+[data-testid="stChatMessage"] {
+    background: #F7F8F5;
+    border: 1px solid #E8E8E8;
+    border-radius: 24px;
+    padding: 18px;
+}
+
+.stTextArea textarea,
+.stTextInput input {
+    border-radius: 16px;
+    font-size: 16px;
+}
+
+[data-testid="stForm"] {
+    border: 1px solid #E2E2E2;
+    border-radius: 24px;
+    padding: 24px;
 }
 
 .offline-section {
-    background: #163300;
-    color: #9FE870;
-    padding: 40px;
-    margin-top: 30px;
+    background: var(--forest);
+    color: var(--white);
+    padding: 50px;
+    border-radius: 30px;
+    margin-top: 40px;
 }
 
 .offline-section h2 {
-    color: #9FE870;
-    font-size: 35px;
+    color: var(--lime) !important;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1;
     font-weight: 900;
 }
 
 .offline-section p {
-    color: #FFFFFF;
+    color: var(--white);
     font-size: 18px;
+    line-height: 1.5;
 }
 
 .footer {
-    color: #6A6C6A;
+    border-top: 1px solid #DDDDDD;
+    padding: 30px 0;
+    margin-top: 60px;
+    color: var(--muted);
+    font-size: 14px;
     text-align: center;
-    font-size: 13px;
-    padding: 30px;
+}
+
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    .hero {
+        padding: 30px 24px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 11vw, 70px);
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .feature-card {
+        min-height: 180px;
+        padding: 24px;
+    }
+
+    .offline-section {
+        padding: 30px;
+    }
 }

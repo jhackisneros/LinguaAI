@@ -102,7 +102,7 @@ def generate_response(prompt, schema=None):
     return result
 
 
-def evaluate_text(text):
+def evaluate_text(text, generator=generate_response):
 
     text = text.strip()
 
@@ -139,7 +139,7 @@ def evaluate_text(text):
     </texto>
     """
 
-    result = generate_response(prompt, SCHEMA)
+    result = generator(prompt, SCHEMA)
 
     if not isinstance(result, dict):
         raise ValueError("Respuesta de IA no valida.")
@@ -180,6 +180,7 @@ def evaluate_text(text):
         result["nivel"] = "Insuficiente"
 
     return result
+
 
 
 

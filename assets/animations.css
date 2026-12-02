@@ -1,0 +1,202 @@
+﻿:root {
+    --motion: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration: 380ms;
+}
+
+/* Transiciones suaves */
+
+button,
+a,
+input,
+textarea,
+[data-baseweb="select"],
+[data-testid="stRadio"] label {
+    transition:
+        background-color var(--duration) var(--motion),
+        color var(--duration) var(--motion),
+        border-color var(--duration) var(--motion),
+        transform var(--duration) var(--motion),
+        opacity var(--duration) var(--motion);
+}
+
+/* Animaciones */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes breathe {
+    0%, 100% {
+        opacity: 0.7;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes waveMotion {
+    0%, 100% {
+        transform: scaleY(0.5);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+/* Hero */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 650ms var(--motion) both;
+}
+
+.hero h1 {
+    animation: fadeUp 750ms var(--motion) both;
+}
+
+.hero p {
+    animation: fadeUp 850ms var(--motion) both;
+}
+
+/* Tarjetas interactivas */
+
+.feature-card {
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        background-color 400ms var(--motion),
+        border-color 400ms var(--motion),
+        transform 400ms var(--motion);
+}
+
+.feature-card:hover {
+    background-color: #E5F5DA;
+    border-color: #9FE870;
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    transition: transform 450ms var(--motion);
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.12) rotate(-5deg);
+}
+
+/* Botones */
+
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    transition:
+        background-color 350ms var(--motion),
+        color 350ms var(--motion),
+        transform 350ms var(--motion),
+        border-color 350ms var(--motion);
+}
+
+.stButton > button:not(:disabled):hover,
+.stDownloadButton > button:not(:disabled):hover,
+.stFormSubmitButton > button:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+.stButton > button:not(:disabled):active,
+.stDownloadButton > button:not(:disabled):active,
+.stFormSubmitButton > button:not(:disabled):active {
+    transform: scale(0.97);
+}
+
+/* Navegacion */
+
+[data-testid="stRadio"] label {
+    transition:
+        background-color 350ms var(--motion),
+        color 350ms var(--motion),
+        transform 350ms var(--motion);
+}
+
+[data-testid="stRadio"] label:hover {
+    background-color: #E5F5DA;
+}
+
+[data-testid="stRadio"] label:has(input:checked) {
+    background-color: #9FE870;
+}
+
+/* Tarjetas de resultados */
+
+[data-testid="stMetric"] {
+    transition:
+        background-color 400ms var(--motion),
+        transform 400ms var(--motion),
+        border-color 400ms var(--motion);
+}
+
+[data-testid="stMetric"]:hover {
+    background-color: #EAF7E1;
+    border-color: #9FE870;
+    transform: translateY(-3px);
+}
+
+/* Campos de texto */
+
+[data-testid="stTextArea"] textarea,
+[data-testid="stTextInput"] input {
+    transition:
+        background-color 350ms var(--motion),
+        border-color 350ms var(--motion);
+}
+
+[data-testid="stTextArea"] textarea:focus,
+[data-testid="stTextInput"] input:focus {
+    background-color: #FAFDF7;
+}
+
+/* Conversaciones */
+
+[data-testid="stChatMessage"] {
+    animation: fadeUp 350ms var(--motion) both;
+}
+
+/* Barra de progreso */
+
+[data-testid="stProgress"] div {
+    transition:
+        width 700ms var(--motion),
+        background-color 400ms var(--motion);
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

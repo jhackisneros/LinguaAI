@@ -2,7 +2,7 @@
 
 from ai.conversation import conversation_reply
 from voice.speech_to_text import transcribe_audio
-from voice.text_to_speech import generate_voice
+from voice.personalized import generate_personalized_voice as generate_voice
 
 
 def show_conversation():
@@ -13,7 +13,7 @@ def show_conversation():
         "Practica ingles hablando o escribiendo con LinguaAI."
     )
 
-    st.info("Inteligencia artificial local")
+    st.info("Online: conversacion con Groq. Offline: conversacion con Ollama.")
 
     if "chat_history" not in st.session_state:
 
@@ -134,5 +134,7 @@ def show_conversation():
             format="audio/wav", autoplay=True
         )
 
-    st.caption("Conversacion procesada localmente.")
+    st.caption("Reconocimiento y sintesis de voz locales.")
+
+
 

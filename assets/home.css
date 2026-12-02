@@ -1,0 +1,314 @@
+﻿
+/* PREMIUM HOME */
+
+.hero-tags {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.hero-tags span {
+    border: 1px solid rgba(22,51,0,0.3);
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0E0F0C;
+    transition: background-color 400ms ease;
+}
+
+.hero-tags span:hover {
+    background-color: rgba(255,255,255,0.4);
+}
+
+.home-section-heading {
+    margin: 55px 0 24px;
+}
+
+.home-eyebrow,
+.offline-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.home-section-heading h2 {
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.home-section-heading p {
+    color: #454745;
+    font-size: 18px;
+}
+
+/* Tarjetas funcionales */
+
+[class*="st-key-home_card_"] {
+    background: #F0F2ED;
+    border: 1px solid #E5E8E0;
+    border-radius: 30px;
+    padding: 28px;
+    min-height: 245px;
+    margin-bottom: 12px;
+    color: #0E0F0C;
+
+    transition:
+        transform 450ms cubic-bezier(.22,1,.36,1),
+        background-color 450ms cubic-bezier(.22,1,.36,1),
+        border-color 450ms cubic-bezier(.22,1,.36,1);
+}
+
+[class*="st-key-home_card_"]:hover {
+    transform: translateY(-5px);
+    background-color: #E5F5DA;
+    border-color: #9FE870;
+}
+
+.tile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.tile-top svg {
+    height: 40px;
+    width: 40px;
+    color: #163300;
+    transition: transform 450ms cubic-bezier(.22,1,.36,1);
+}
+
+[class*="st-key-home_card_"]:hover .tile-top svg {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.tile-top span {
+    font-size: 12px;
+    color: #454745;
+}
+
+.tile-title {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: #0E0F0C;
+    margin-bottom: 12px;
+}
+
+.tile-description {
+    font-size: 15px;
+    color: #454745;
+    min-height: 48px;
+    line-height: 1.5;
+}
+
+/* Tarjetas destacadas */
+
+.st-key-home_card_conversation {
+    background: #DCEBD2;
+}
+
+.st-key-home_card_pronunciation {
+    background: #9FE870;
+}
+
+.st-key-home_card_pronunciation:hover {
+    background: #B7F093;
+}
+
+[class*="st-key-home_card_"] button {
+    background: transparent !important;
+    border: 1px solid #163300 !important;
+    color: #0E0F0C !important;
+}
+
+[class*="st-key-home_card_"] button:hover {
+    background: #9FE870 !important;
+}
+
+.offline-eyebrow {
+    color: #9FE870;
+}
+
+@media (max-width: 768px) {
+
+    [class*="st-key-home_card_"] {
+        padding: 22px;
+        min-height: 200px;
+    }
+
+    .home-section-heading {
+        margin-top: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    [class*="st-key-home_card_"],
+    .tile-top svg,
+    .hero-tags span {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+
+/* UNIFORM INTERACTIVE CARDS */
+
+[class*="st-key-home_card_"] {
+    position: relative !important;
+
+    background: #F0F2ED !important;
+    border: 1px solid #E1E5DD !important;
+    border-radius: 30px !important;
+
+    padding: 32px !important;
+    min-height: 220px !important;
+
+    cursor: pointer;
+
+    transition:
+        background-color 450ms cubic-bezier(.22,1,.36,1),
+        border-color 450ms cubic-bezier(.22,1,.36,1),
+        transform 450ms cubic-bezier(.22,1,.36,1) !important;
+}
+
+/* Todas las tarjetas cambian al mismo verde */
+
+[class*="st-key-home_card_"]:hover {
+    background: #9FE870 !important;
+    border-color: #85D95A !important;
+    transform: translateY(-5px);
+}
+
+[class*="st-key-home_card_"]:active {
+    transform: scale(0.98);
+}
+
+/* Boton transparente sobre toda la tarjeta */
+
+[class*="st-key-home_card_"]
+[data-testid="stElementContainer"]:has(.stButton) {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    z-index: 10 !important;
+}
+
+[class*="st-key-home_card_"] .stButton {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+[class*="st-key-home_card_"] .stButton button {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 30px !important;
+
+    opacity: 0 !important;
+    cursor: pointer !important;
+    transform: none !important;
+}
+
+/* Accesibilidad con teclado */
+
+[class*="st-key-home_card_"]:has(button:focus-visible) {
+    outline: 3px solid #163300;
+    outline-offset: 4px;
+    background: #9FE870 !important;
+}
+
+/* Iconos animados */
+
+[class*="st-key-home_card_"] .tile-top svg {
+    transition: transform 450ms cubic-bezier(.22,1,.36,1);
+}
+
+[class*="st-key-home_card_"]:hover .tile-top svg {
+    transform: scale(1.12) rotate(-5deg);
+}
+
+/* Flecha decorativa */
+
+[class*="st-key-home_card_"]::after {
+    content: "\2197";
+
+    position: absolute;
+    bottom: 24px;
+    right: 26px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #163300;
+    border-radius: 50%;
+
+    color: #0E0F0C;
+    font-size: 23px;
+
+    pointer-events: none;
+
+    transition:
+        background-color 400ms ease,
+        transform 400ms cubic-bezier(.22,1,.36,1);
+}
+
+[class*="st-key-home_card_"]:hover::after {
+    background-color: #FFFFFF;
+    transform: translate(3px, -3px);
+}
+
+/* Titulos y descripciones */
+
+.tile-title {
+    color: #0E0F0C !important;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.tile-description {
+    color: #454745 !important;
+    padding-bottom: 30px;
+    max-width: 90%;
+}
+
+/* Pantallas pequenas */
+
+@media (max-width: 768px) {
+    [class*="st-key-home_card_"] {
+        padding: 24px !important;
+        min-height: 200px !important;
+    }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    [class*="st-key-home_card_"],
+    [class*="st-key-home_card_"]::after,
+    .tile-top svg {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+

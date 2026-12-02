@@ -1,5 +1,6 @@
-﻿import streamlit as st
-from ai.offline import evaluate_text
+﻿from database.history import save_evaluation
+import streamlit as st
+from ai.engine import evaluate_text
 
 
 def show_writing():
@@ -10,7 +11,7 @@ def show_writing():
         "Descubre tu nivel de expresión escrita en inglés."
     )
 
-    st.info("Modo de evaluación: inteligencia artificial local")
+    st.info("Online: texto enviado a Groq. Offline: procesamiento local.")
 
     st.markdown("### Tema de evaluación")
 
@@ -45,6 +46,13 @@ def show_writing():
             with st.spinner("LinguaAI está analizando tu texto..."):
                 result = evaluate_text(answer)
 
+            save_evaluation(
+                activity="Escrita",
+                level=result.get("nivel"),
+                engine=st.session_state.get("last_engine", "Local"),
+                details=result
+            )
+            
             st.session_state["writing_result"] = result
             st.session_state["evaluated_text"] = answer
 
@@ -108,3 +116,6 @@ def show_writing():
 
         for recommendation in result["recomendaciones"]:
             st.write(f"- {recommendation}")
+
+
+

@@ -37,3 +37,9 @@ Thumbs.db
 # Archivos de pruebas
 .pytest_cache/
 .coverage
+
+/database/*.db
+
+/database/*.db
+
+/tests/voice_samples/

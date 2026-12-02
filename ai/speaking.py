@@ -1,4 +1,4 @@
-﻿from ai.offline import evaluate_text
+﻿from ai.engine import evaluate_text
 from voice.audio_analysis import analyze_speech
 
 
@@ -21,3 +21,4 @@ def evaluate_speaking(transcription):
         "statistics": statistics,
         "evaluation": evaluation
     }
+

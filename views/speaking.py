@@ -1,4 +1,5 @@
-﻿import streamlit as st
+﻿from database.history import save_evaluation
+import streamlit as st
 
 from voice.speech_to_text import transcribe_audio
 from ai.speaking import evaluate_speaking
@@ -12,7 +13,7 @@ def show_speaking():
         "Analiza tu expresión oral mediante inteligencia artificial."
     )
 
-    st.info("Procesamiento mediante inteligencia artificial local.")
+    st.info("Audio local. En modo online, la transcripcion se envia a Groq.")
 
     st.markdown("### Tema de conversación")
 
@@ -47,6 +48,14 @@ def show_speaking():
 
                 result = evaluate_speaking(transcription)
 
+            evaluation = result.get("evaluation") or {}
+            save_evaluation(
+                activity="Oral",
+                level=evaluation.get("nivel"),
+                engine=st.session_state.get("last_engine", "Local") if evaluation else "Whisper local",
+                duration=result["statistics"]["duration"],
+                details=result
+            )
             st.session_state["oral_result"] = result
             st.session_state["oral_audio"] = audio_bytes
 
@@ -157,3 +166,5 @@ def show_speaking():
     st.caption(
         "La pronunciación y el acento todavía no se evalúan."
     )
+
+

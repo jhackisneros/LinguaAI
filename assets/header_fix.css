@@ -1,0 +1,645 @@
+﻿/* Eliminar el encabezado nativo de Streamlit */
+
+[data-testid="stHeader"] {
+    display: none !important;
+}
+
+[data-testid="stToolbar"] {
+    display: none !important;
+}
+
+[data-testid="stDecoration"] {
+    display: none !important;
+}
+
+#MainMenu {
+    display: none !important;
+}
+
+/* Corregir el espacio superior */
+
+.block-container {
+    padding-top: 0 !important;
+}
+
+/* Permitir el posicionamiento sticky */
+
+[data-testid="stVerticalBlock"]:has(> .st-key-lingua_header) {
+    overflow: visible !important;
+}
+
+[data-testid="stElementContainer"]:has(.st-key-lingua_header) {
+    overflow: visible !important;
+}
+
+/* Encabezado principal de LinguaAI */
+
+.st-key-lingua_header,
+[data-testid="stVerticalBlock"]:has(> .st-key-lingua_header) > .st-key-lingua_header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 9999 !important;
+
+    background: rgba(255, 255, 255, 0.97) !important;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    padding: 18px 0 14px !important;
+    margin: 0 !important;
+
+    border-bottom: 1px solid #E1E5DD;
+    border-radius: 0 !important;
+
+    overflow: visible !important;
+    transform: none !important;
+    animation: none !important;
+}
+
+/* Logo */
+
+.st-key-lingua_header .brand {
+    font-size: 34px;
+    color: #163300;
+    margin: 0;
+    letter-spacing: -2px;
+}
+
+/* Ocultar los circulos del menu de navegacion */
+
+.st-key-lingua_header [data-testid="stRadio"] label > div:first-child {
+    display: none !important;
+}
+
+/* Menu moderno */
+
+.st-key-lingua_header [data-testid="stRadio"] label {
+    padding: 12px 20px !important;
+    border-radius: 999px !important;
+
+    transition:
+        background-color 400ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label p {
+    color: #0E0F0C !important;
+    font-weight: 600 !important;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label:hover {
+    background-color: #E8F6DF !important;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label:has(input:checked) {
+    background-color: #9FE870 !important;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label:focus-within {
+    outline: 2px solid #163300;
+    outline-offset: 2px;
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    .st-key-lingua_header * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* HEADER FIJO DEFINITIVO */
+
+:root {
+    --lingua-header-height: 220px;
+}
+
+.st-key-lingua_header {
+    position: fixed !important;
+
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    z-index: 99999 !important;
+
+    background: rgba(255, 255, 255, 0.97) !important;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-sizing: border-box;
+
+    padding: 18px max(24px, calc((100vw - 1344px) / 2)) 14px !important;
+
+    border-bottom: 1px solid #E1E5DD !important;
+
+    margin: 0 !important;
+
+    transform: none !important;
+    animation: none !important;
+}
+
+/* Evitar que el header tape el contenido */
+
+.block-container {
+    padding-top: var(--lingua-header-height) !important;
+}
+
+/* Mantener el menu visible */
+
+.st-key-lingua_header [data-testid="stRadio"] {
+    width: 100%;
+}
+
+/* Desplazamiento suave */
+
+[data-testid="stMain"] {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--lingua-header-height);
+}
+
+/* Adaptacion a pantallas pequenas */
+
+@media (max-width: 768px) {
+
+    :root {
+        --lingua-header-height: 320px;
+    }
+
+    .st-key-lingua_header {
+        padding: 12px 16px !important;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    [data-testid="stMain"] {
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* COMPACT HEADER */
+
+:root {
+    --lingua-header-height: 120px;
+}
+
+.st-key-lingua_header {
+    padding-top: 12px !important;
+    padding-bottom: 10px !important;
+}
+
+.st-key-lingua_header .brand {
+    font-size: 32px;
+    line-height: 1.1;
+    margin: 0 !important;
+}
+
+.st-key-lingua_header [data-testid="stVerticalBlock"] {
+    gap: 8px !important;
+}
+
+.st-key-lingua_header [data-testid="stHorizontalBlock"] {
+    align-items: center;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label {
+    padding: 8px 15px !important;
+    font-size: 14px;
+}
+
+/* Ocultar el indicador circular sin ocultar el texto */
+
+.st-key-lingua_header [data-baseweb="radio"] > div:first-child {
+    display: none !important;
+}
+
+/* Indicador de conexion */
+
+.connection-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    color: #0E0F0C;
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: background-color 400ms ease;
+}
+
+.connection-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    animation: connectionPulse 3s ease-in-out infinite;
+}
+
+@keyframes connectionPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Boton del selector de modo */
+
+.st-key-lingua_header [data-testid="stPopoverButton"] {
+    background: #F0F0F0 !important;
+    color: #0E0F0C !important;
+    border: 1px solid #E1E5DD !important;
+    border-radius: 999px !important;
+    min-height: 38px !important;
+    transition:
+        background-color 350ms ease,
+        transform 350ms ease;
+}
+
+.st-key-lingua_header [data-testid="stPopoverButton"]:hover {
+    background: #DFF4D1 !important;
+}
+
+.st-key-lingua_header [data-testid="stPopoverButton"]:active {
+    transform: scale(0.96);
+}
+
+/* Reducir el espacio entre el header y el contenido */
+
+.hero {
+    margin-top: 10px !important;
+}
+
+@media (max-width: 768px) {
+
+    :root {
+        --lingua-header-height: 220px;
+    }
+
+    .st-key-lingua_header [data-testid="stRadio"] label {
+        padding: 7px 10px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .connection-dot {
+        animation: none !important;
+    }
+}
+
+
+/* PREMIUM HERO */
+
+.hero {
+    position: relative;
+    min-height: 420px;
+    padding: 55px 65px !important;
+    overflow: hidden;
+}
+
+.hero h1 {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(48px, 6vw, 90px);
+}
+
+.hero p {
+    position: relative;
+    z-index: 2;
+    max-width: 55%;
+    color: #0E0F0C;
+}
+
+.hero-eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #163300;
+    margin-bottom: 24px;
+}
+
+.hero-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 35%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.voice-orbit {
+    position: absolute;
+    border: 1px solid rgba(22,51,0,0.25);
+    border-radius: 50%;
+    aspect-ratio: 1;
+    animation: orbitPulse 6s ease-in-out infinite;
+}
+
+.orbit-one {
+    width: 60%;
+}
+
+.orbit-two {
+    width: 80%;
+    animation-delay: 0.6s;
+}
+
+.orbit-three {
+    width: 100%;
+    animation-delay: 1.2s;
+}
+
+.voice-wave {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 130px;
+    z-index: 2;
+}
+
+.voice-wave span {
+    display: block;
+    width: 10px;
+    height: 65px;
+    background: #163300;
+    border-radius: 999px;
+    animation: premiumWave 2.4s ease-in-out infinite;
+}
+
+.voice-wave span:nth-child(2n) {
+    animation-delay: -0.5s;
+    height: 100px;
+}
+
+.voice-wave span:nth-child(3n) {
+    animation-delay: -1s;
+    height: 130px;
+}
+
+.voice-wave span:nth-child(4n) {
+    animation-delay: -1.5s;
+}
+
+.voice-label {
+    position: absolute;
+    bottom: 12%;
+    color: #163300;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+@keyframes premiumWave {
+    0%, 100% {
+        transform: scaleY(0.45);
+    }
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes orbitPulse {
+    0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.55;
+    }
+    50% {
+        transform: scale(1.04);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-visual {
+        display: none;
+    }
+
+    .hero p {
+        max-width: 100%;
+    }
+
+    .hero {
+        padding: 35px !important;
+        min-height: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .voice-orbit,
+    .voice-wave span {
+        animation: none !important;
+    }
+}
+
+
+/* NAVEGACION SIN CIRCULOS */
+
+.st-key-lingua_header [data-testid="stRadio"] input[type="radio"] {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 1px !important;
+    height: 1px !important;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label > div:not([data-testid="stMarkdownContainer"]):not(:has(p)) {
+    display: none !important;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label {
+    gap: 0 !important;
+    padding: 10px 20px !important;
+    border-radius: 999px !important;
+    cursor: pointer !important;
+
+    transition:
+        background-color 400ms cubic-bezier(.22,1,.36,1),
+        transform 400ms cubic-bezier(.22,1,.36,1) !important;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label p {
+    color: #0E0F0C !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label:hover {
+    background-color: #E5F5DA !important;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label:has(input:checked) {
+    background-color: #9FE870 !important;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label:active {
+    transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .st-key-lingua_header [data-testid="stRadio"] label {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+
+/* MENU SEGMENTADO PREMIUM */
+
+.st-key-lingua_header [data-testid="stSegmentedControl"] {
+    width: 100%;
+}
+
+.st-key-lingua_header [data-testid="stSegmentedControl"] button {
+    background: transparent !important;
+    color: #0E0F0C !important;
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+    padding: 10px 20px !important;
+    margin-right: 5px;
+
+    transition:
+        background-color 400ms cubic-bezier(.22,1,.36,1),
+        color 400ms cubic-bezier(.22,1,.36,1),
+        transform 400ms cubic-bezier(.22,1,.36,1) !important;
+}
+
+.st-key-lingua_header [data-testid="stSegmentedControl"] button p {
+    color: #0E0F0C !important;
+    font-weight: 600 !important;
+}
+
+.st-key-lingua_header [data-testid="stSegmentedControl"] button:hover {
+    background: #E5F5DA !important;
+}
+
+.st-key-lingua_header [data-testid="stSegmentedControl"] button[aria-pressed="true"] {
+    background: #9FE870 !important;
+}
+
+.st-key-lingua_header [data-testid="stSegmentedControl"] button:active {
+    transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .st-key-lingua_header [data-testid="stSegmentedControl"] button {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+
+/* NAVEGACION MINIMALISTA DEFINITIVA */
+
+.st-key-lingua_navigation {
+    width: 100% !important;
+}
+
+/* Eliminar la estructura rectangular */
+
+.st-key-lingua_navigation [role="group"],
+.st-key-lingua_navigation [data-testid="stButtonGroup"],
+.st-key-lingua_navigation [data-testid="stButtonGroup"] > div {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    gap: 8px !important;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Opciones independientes */
+
+.st-key-lingua_navigation button {
+    background: transparent !important;
+    color: #0E0F0C !important;
+
+    border: none !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+
+    padding: 11px 20px !important;
+    margin: 0 3px !important;
+
+    font-size: 15px !important;
+    font-weight: 600 !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background-color 450ms cubic-bezier(.22,1,.36,1),
+        color 450ms cubic-bezier(.22,1,.36,1),
+        transform 400ms cubic-bezier(.22,1,.36,1)
+        !important;
+}
+
+/* Texto negro */
+
+.st-key-lingua_navigation button p,
+.st-key-lingua_navigation button span {
+    color: #0E0F0C !important;
+    font-weight: 600 !important;
+}
+
+/* Cambio de color al pasar el raton */
+
+.st-key-lingua_navigation button:hover {
+    background-color: #E2F5D5 !important;
+    transform: translateY(-2px);
+}
+
+/* Opcion seleccionada */
+
+.st-key-lingua_navigation button[aria-pressed="true"],
+.st-key-lingua_navigation button[aria-selected="true"],
+.st-key-lingua_navigation button[data-testid*="Active"] {
+    background-color: #9FE870 !important;
+    color: #0E0F0C !important;
+}
+
+/* Efecto al pulsar */
+
+.st-key-lingua_navigation button:active {
+    transform: scale(0.96);
+    background-color: #B7ED98 !important;
+}
+
+/* Accesibilidad con teclado */
+
+.st-key-lingua_navigation button:focus-visible {
+    outline: 2px solid #163300 !important;
+    outline-offset: 3px;
+}
+
+/* Adaptacion movil */
+
+@media (max-width: 768px) {
+
+    .st-key-lingua_navigation button {
+        font-size: 12px !important;
+        padding: 8px 12px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .st-key-lingua_navigation button {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+

@@ -1,5 +1,5 @@
 ﻿import json
-from ai.offline import generate_response
+from ai.engine import generate_response
 
 
 def conversation_reply(messages):
@@ -31,3 +31,4 @@ def conversation_reply(messages):
     """
 
     return generate_response(prompt).strip()
+

@@ -1,0 +1,171 @@
+﻿:root {
+    --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --black: #0E0F0C;
+    --green: #163300;
+    --lime: #9FE870;
+}
+
+/* Sticky header */
+
+.st-key-lingua_header {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 14px 0 16px;
+    border-bottom: 1px solid #E1E5DD;
+}
+
+/* Navegacion */
+
+.st-key-lingua_header [data-testid="stRadio"] label {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 11px 18px;
+    border-radius: 999px;
+    transition:
+        background-color 450ms var(--smooth),
+        border-color 450ms var(--smooth),
+        transform 450ms var(--smooth);
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label p {
+    color: #0E0F0C !important;
+    font-weight: 600;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label:hover {
+    background-color: #E8F6DF;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label:has(input:checked) {
+    background-color: #9FE870;
+    border-color: #9FE870;
+}
+
+.st-key-lingua_header [data-testid="stRadio"] label:active {
+    transform: scale(0.97);
+}
+
+/* Botones claros con texto negro */
+
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    background: #9FE870 !important;
+    color: #0E0F0C !important;
+    border: 1px solid #9FE870 !important;
+    border-radius: 999px !important;
+    min-height: 46px;
+
+    transition:
+        background-color 400ms var(--smooth),
+        transform 400ms var(--smooth),
+        border-color 400ms var(--smooth) !important;
+}
+
+.stButton > button p,
+.stDownloadButton > button p,
+.stFormSubmitButton > button p {
+    color: #0E0F0C !important;
+    font-weight: 650;
+}
+
+.stButton > button:not(:disabled):hover,
+.stDownloadButton > button:not(:disabled):hover,
+.stFormSubmitButton > button:not(:disabled):hover {
+    background: #C4F2A9 !important;
+    border-color: #85D95A !important;
+    transform: translateY(-2px);
+}
+
+/* Mejor contraste */
+
+[data-testid="stWidgetLabel"] p {
+    color: #0E0F0C !important;
+    font-weight: 600;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: #454745;
+}
+
+[data-testid="stMetricLabel"] p {
+    color: #454745 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #0E0F0C !important;
+}
+
+textarea,
+input,
+[data-baseweb="select"] {
+    color: #0E0F0C !important;
+}
+
+/* Animacion al cambiar de seccion */
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.st-key-lingua_page {
+    animation: pageEnter 420ms var(--smooth) both;
+}
+
+/* Tarjetas */
+
+.feature-card {
+    transition:
+        background-color 450ms var(--smooth),
+        border-color 450ms var(--smooth),
+        transform 450ms var(--smooth);
+}
+
+.feature-card:hover {
+    background: #E8F6DF;
+    border-color: #9FE870;
+    transform: translateY(-4px);
+}
+
+.feature-card h3 {
+    color: #0E0F0C !important;
+}
+
+/* Desplazamiento suave */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Pantallas pequenas */
+
+@media (max-width: 768px) {
+    .st-key-lingua_header {
+        padding: 8px 0;
+    }
+
+    .st-key-lingua_header [data-testid="stRadio"] label {
+        padding: 8px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
