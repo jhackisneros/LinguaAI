@@ -1,0 +1,114 @@
+﻿.stApp {
+    background-color: #FFFFFF;
+    color: #163300;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stToolbar"] {
+    display: none;
+}
+
+.block-container {
+    max-width: 1440px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+.brand {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: #163300;
+}
+
+.hero {
+    background: #9FE870;
+    padding: 55px 45px;
+    margin: 20px 0 30px;
+}
+
+.hero h1 {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    color: #163300;
+    margin: 0;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.5;
+    max-width: 600px;
+    color: #163300;
+    margin-top: 25px;
+}
+
+.feature-card {
+    background: #F0F0F0;
+    border-radius: 30px;
+    padding: 28px;
+    min-height: 200px;
+    margin-bottom: 10px;
+}
+
+.feature-card h3 {
+    font-size: 23px;
+    font-weight: 800;
+    color: #163300;
+}
+
+.feature-card p {
+    color: #454745;
+    font-size: 16px;
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.stButton > button {
+    background: #163300;
+    color: #9FE870;
+    border: 1px solid #163300;
+    border-radius: 9999px;
+    font-weight: 700;
+    min-height: 48px;
+    transition: all 0.35s ease;
+}
+
+.stButton > button:hover {
+    background: #9FE870;
+    color: #163300;
+    border-color: #163300;
+}
+
+.offline-section {
+    background: #163300;
+    color: #9FE870;
+    padding: 40px;
+    margin-top: 30px;
+}
+
+.offline-section h2 {
+    color: #9FE870;
+    font-size: 35px;
+    font-weight: 900;
+}
+
+.offline-section p {
+    color: #FFFFFF;
+    font-size: 18px;
+}
+
+.footer {
+    color: #6A6C6A;
+    text-align: center;
+    font-size: 13px;
+    padding: 30px;
+}

@@ -1,0 +1,39 @@
+﻿# Variables de entorno y claves API
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Modelos de inteligencia artificial
+models/
+
+# Bases de datos locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Grabaciones de voz
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# Archivos temporales
+*.log
+*.tmp
+.cache/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de pruebas
+.pytest_cache/
+.coverage
