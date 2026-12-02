@@ -55,6 +55,12 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+# Responsive design
+responsive_css = BASE_DIR / "assets" / "responsive.css"
+st.html(
+    f"<style>{responsive_css.read_text(encoding='utf-8-sig')}</style>"
+)
+
 with st.container(key="lingua_header"):
     # Cabecera
     left, right = st.columns([4, 1.5], vertical_alignment="center")
@@ -133,6 +139,7 @@ st.markdown("""
     LinguaAI © 2026 | Learn without limits.
 </div>
 """, unsafe_allow_html=True)
+
 
 
 
